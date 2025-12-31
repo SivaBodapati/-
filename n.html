@@ -1,0 +1,830 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy New Year 2026 - Infineon Technologies</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            overflow: hidden;
+            background: #000000;
+            height: 100vh;
+            position: relative;
+        }
+
+        /* Tech grid background */
+        .tech-grid {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: 
+                linear-gradient(rgba(0, 255, 163, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(0, 255, 163, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            animation: gridScroll 20s linear infinite;
+        }
+
+        @keyframes gridScroll {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+
+        /* Circuit pattern overlay */
+        .circuit-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            opacity: 0.08;
+            background-image: url('data:image/svg+xml,<svg width="200" height="200" xmlns="http://www.w3.org/2000/svg"><path d="M20 20h40v40M80 20h40v80M20 80h80M140 20v160M20 140h120" stroke="%2300ffa3" stroke-width="1" fill="none"/><circle cx="20" cy="20" r="3" fill="%2300ffa3"/><circle cx="60" cy="60" r="3" fill="%2300ffa3"/><circle cx="100" cy="100" r="3" fill="%2300ffa3"/><circle cx="140" cy="140" r="3" fill="%2300ffa3"/></svg>');
+            background-size: 200px 200px;
+            animation: circuitMove 30s linear infinite;
+        }
+
+        @keyframes circuitMove {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(200px, 200px); }
+        }
+
+        /* Gradient orbs - tech colors */
+        .tech-orb {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(100px);
+            opacity: 0.3;
+            animation: techFloat 25s ease-in-out infinite;
+        }
+
+        .tech-orb1 {
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(0, 255, 163, 0.4), transparent);
+            top: -250px;
+            left: -250px;
+        }
+
+        .tech-orb2 {
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(0, 168, 255, 0.4), transparent);
+            bottom: -200px;
+            right: -200px;
+            animation-delay: 5s;
+        }
+
+        .tech-orb3 {
+            width: 350px;
+            height: 350px;
+            background: radial-gradient(circle, rgba(138, 43, 226, 0.3), transparent);
+            top: 50%;
+            right: 10%;
+            animation-delay: 10s;
+        }
+
+        @keyframes techFloat {
+            0%, 100% { transform: translate(0, 0) scale(1); }
+            33% { transform: translate(150px, -150px) scale(1.15); }
+            66% { transform: translate(-150px, 150px) scale(0.85); }
+        }
+
+        /* Main container */
+        .main-container {
+            position: relative;
+            width: 95%;
+            max-width: 1600px;
+            height: 90vh;
+            margin: 5vh auto;
+            background: rgba(5, 5, 15, 0.85);
+            backdrop-filter: blur(50px);
+            border-radius: 24px;
+            border: 1px solid rgba(0, 255, 163, 0.15);
+            box-shadow: 
+                0 0 80px rgba(0, 255, 163, 0.1),
+                0 8px 32px rgba(0, 0, 0, 0.6),
+                inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            animation: containerEntrance 1.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes containerEntrance {
+            0% {
+                opacity: 0;
+                transform: scale(0.95) translateY(40px);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        /* Header with logo */
+        .header {
+            padding: 40px 60px;
+            border-bottom: 1px solid rgba(0, 255, 163, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            animation: headerSlide 1.2s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+        }
+
+        @keyframes headerSlide {
+            0% {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* =========================================
+           ANIMATED INFINEON LOGO STYLES
+           ========================================= */
+        .logo-section {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 60px;
+        }
+
+        .infineon-logo-wrapper {
+            position: relative;
+            width: 220px;
+            height: 80px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        /* The Red Swoosh (SVG) */
+        .logo-swoosh {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            top: 0;
+            left: 0;
+            z-index: 1;
+            fill: none;
+            stroke: #D70F21; /* Infineon Red */
+            stroke-width: 6;
+            stroke-linecap: round;
+            stroke-dasharray: 450;
+            stroke-dashoffset: 450;
+            filter: drop-shadow(0 0 8px rgba(215, 15, 33, 0.6));
+            animation: drawSwoosh 2s cubic-bezier(0.22, 1, 0.36, 1) forwards 0.5s;
+        }
+
+        @keyframes drawSwoosh {
+            to { stroke-dashoffset: 0; }
+        }
+
+        /* The Text */
+        .logo-text {
+            font-family: 'Verdana', sans-serif; /* Close approximation to proprietary font */
+            font-size: 42px;
+            font-weight: 700;
+            color: #009be3; /* Infineon Cyan/Blue brighter for dark mode */
+            z-index: 2;
+            position: relative;
+            letter-spacing: -1px;
+            display: flex;
+            padding-left: 10px;
+        }
+
+        .logo-text span {
+            opacity: 0;
+            transform: translateY(10px);
+            animation: textFadeIn 0.5s ease forwards;
+            /* Shimmer effect */
+            background: linear-gradient(120deg, #009be3 30%, #ffffff 50%, #009be3 70%);
+            background-size: 200% auto;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: 
+                textFadeIn 0.8s cubic-bezier(0.22, 1, 0.36, 1) forwards,
+                shimmerText 4s infinite linear 2s;
+        }
+
+        /* Staggered delays for letters */
+        .logo-text span:nth-child(1) { animation-delay: 1.0s, 3s; } /* I */
+        .logo-text span:nth-child(2) { animation-delay: 1.1s, 3s; } /* n */
+        .logo-text span:nth-child(3) { animation-delay: 1.2s, 3s; } /* f */
+        .logo-text span:nth-child(4) { animation-delay: 1.3s, 3s; } /* i */
+        .logo-text span:nth-child(5) { animation-delay: 1.4s, 3s; } /* n */
+        .logo-text span:nth-child(6) { animation-delay: 1.5s, 3s; } /* e */
+        .logo-text span:nth-child(7) { animation-delay: 1.6s, 3s; } /* o */
+        .logo-text span:nth-child(8) { animation-delay: 1.7s, 3s; } /* n */
+
+        /* The Dot on the 'i' */
+        .dot-wrapper {
+            position: absolute;
+            left: 54px; /* Manual positioning relative to the SVG/Text */
+            top: 15px;
+            z-index: 3;
+        }
+
+        .logo-dot {
+            width: 8px;
+            height: 8px;
+            background-color: #009be3;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #009be3;
+            opacity: 0;
+            animation: dropDot 0.6s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards 1.8s;
+        }
+
+        @keyframes drawSwoosh {
+            0% { stroke-dashoffset: 450; opacity: 0; }
+            10% { opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 1; }
+        }
+
+        @keyframes textFadeIn {
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes dropDot {
+            0% { transform: translateY(-30px) scale(0); opacity: 0; }
+            100% { transform: translateY(0) scale(1); opacity: 1; }
+        }
+
+        @keyframes shimmerText {
+            0% { background-position: 200% center; }
+            100% { background-position: -200% center; }
+        }
+
+        .tech-badge {
+            padding: 8px 20px;
+            background: rgba(0, 255, 163, 0.1);
+            border: 1px solid rgba(0, 255, 163, 0.3);
+            border-radius: 20px;
+            color: #00ffa3;
+            font-size: 13px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+        }
+
+        /* Content area */
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            position: relative;
+        }
+
+        /* Hexagonal tech elements */
+        .hex-grid {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            opacity: 0.03;
+        }
+
+        .hexagon {
+            position: absolute;
+            width: 100px;
+            height: 115px;
+            background: #00ffa3;
+            clip-path: polygon(50% 0%, 100% 25%, 100% 75%, 50% 100%, 0% 75%, 0% 25%);
+            animation: hexFloat 8s ease-in-out infinite;
+        }
+
+        .hex1 { top: 10%; left: 15%; animation-delay: 0s; }
+        .hex2 { top: 60%; left: 10%; animation-delay: 2s; }
+        .hex3 { top: 20%; right: 12%; animation-delay: 4s; }
+        .hex4 { bottom: 15%; right: 18%; animation-delay: 6s; }
+
+        @keyframes hexFloat {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(10deg); }
+        }
+
+        /* Main greeting */
+        .greeting-container {
+            text-align: center;
+            margin-bottom: 50px;
+            animation: contentReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) 0.6s both;
+        }
+
+        @keyframes contentReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(50px);
+                filter: blur(10px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+                filter: blur(0);
+            }
+        }
+
+        .main-greeting {
+            font-size: 140px;
+            font-weight: 800;
+            color: #ffffff;
+            letter-spacing: 10px;
+            line-height: 0.9;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .new-word {
+            display: inline-block;
+            background: linear-gradient(135deg, #00ffa3 0%, #00a8ff 50%, #8a2be2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: techShimmer 3s linear infinite;
+            background-size: 300% 300%;
+            font-weight: 900;
+        }
+
+        @keyframes techShimmer {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        /* Year display with tech styling */
+        .year-container {
+            position: relative;
+            margin: 50px 0;
+            animation: yearEntrance 1.6s cubic-bezier(0.16, 1, 0.3, 1) 0.9s both;
+        }
+
+        @keyframes yearEntrance {
+            0% {
+                opacity: 0;
+                transform: scale(0.7) rotateX(-20deg);
+                filter: blur(20px);
+            }
+            100% {
+                opacity: 1;
+                transform: scale(1) rotateX(0);
+                filter: blur(0);
+            }
+        }
+
+        .year-wrapper {
+            position: relative;
+            display: inline-block;
+            padding: 30px 80px;
+            background: rgba(0, 255, 163, 0.03);
+            border: 2px solid rgba(0, 255, 163, 0.2);
+            border-radius: 20px;
+            box-shadow: 
+                0 0 60px rgba(0, 255, 163, 0.2),
+                inset 0 0 40px rgba(0, 255, 163, 0.05);
+        }
+
+        .year-number {
+            font-size: 200px;
+            font-weight: 900;
+            background: linear-gradient(135deg, #00ffa3 0%, #00a8ff 50%, #8a2be2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            letter-spacing: 20px;
+            position: relative;
+            animation: yearGlow 2.5s ease-in-out infinite;
+            background-size: 300% 300%;
+            line-height: 1;
+        }
+
+        @keyframes yearGlow {
+            0%, 100% {
+                filter: drop-shadow(0 0 60px rgba(0, 255, 163, 0.5));
+                background-position: 0% 50%;
+            }
+            50% {
+                filter: drop-shadow(0 0 100px rgba(0, 168, 255, 0.7));
+                background-position: 100% 50%;
+            }
+        }
+
+        /* Message section */
+        .message-section {
+            max-width: 900px;
+            text-align: center;
+            animation: messageReveal 1.5s cubic-bezier(0.16, 1, 0.3, 1) 1.3s both;
+        }
+
+        @keyframes messageReveal {
+            0% {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .message-text {
+            font-size: 32px;
+            font-weight: 300;
+            color: rgba(255, 255, 255, 0.85);
+            line-height: 1.5;
+            letter-spacing: 1px;
+            margin-bottom: 30px;
+        }
+
+        .highlight {
+            color: #00ffa3;
+            font-weight: 500;
+            text-shadow: 0 0 20px rgba(0, 255, 163, 0.5);
+        }
+
+        .tech-stats {
+            display: flex;
+            gap: 60px;
+            justify-content: center;
+            margin-top: 50px;
+        }
+
+        .stat-item {
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 48px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00ffa3, #00a8ff);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 14px;
+            color: rgba(255, 255, 255, 0.5);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            font-weight: 600;
+        }
+
+        /* Animated circuit lines */
+        .circuit-line {
+            position: absolute;
+            height: 2px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(0, 255, 163, 0.6), 
+                rgba(0, 255, 163, 0.6),
+                transparent);
+            box-shadow: 0 0 10px rgba(0, 255, 163, 0.5);
+        }
+
+        .line1 {
+            top: 20%;
+            left: 0;
+            width: 40%;
+            animation: lineFlow1 4s ease-in-out infinite;
+        }
+
+        .line2 {
+            bottom: 25%;
+            right: 0;
+            width: 35%;
+            animation: lineFlow2 4s ease-in-out infinite 2s;
+        }
+
+        @keyframes lineFlow1 {
+            0%, 100% {
+                transform: translateX(-100%);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(250%);
+            }
+        }
+
+        @keyframes lineFlow2 {
+            0%, 100% {
+                transform: translateX(100%);
+                opacity: 0;
+            }
+            50% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateX(-250%);
+            }
+        }
+
+        /* Data particles */
+        .data-stream {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+        }
+
+        .data-particle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #00ffa3;
+            border-radius: 50%;
+            box-shadow: 0 0 10px #00ffa3;
+            animation: dataFlow 6s linear infinite;
+        }
+
+        @keyframes dataFlow {
+            0% {
+                transform: translateY(0) translateX(0);
+                opacity: 0;
+            }
+            10% {
+                opacity: 1;
+            }
+            90% {
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100vh) translateX(var(--drift));
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 1400px) {
+            .main-greeting { font-size: 100px; }
+            .year-number { font-size: 150px; }
+            .message-text { font-size: 26px; }
+        }
+
+        @media (max-width: 768px) {
+            .main-container {
+                width: 98%;
+                height: 95vh;
+                margin: 2.5vh auto;
+                border-radius: 16px;
+            }
+
+            .header { 
+                padding: 20px 20px;
+                flex-direction: row;
+                gap: 12px;
+                justify-content: space-between;
+            }
+
+            .tech-badge {
+                font-size: 9px;
+                padding: 6px 12px;
+                white-space: nowrap;
+            }
+
+            .content-area {
+                padding: 20px;
+            }
+
+            .main-greeting { 
+                font-size: 48px;
+                letter-spacing: 3px;
+                margin-bottom: 20px;
+            }
+
+            .year-wrapper {
+                padding: 20px 40px;
+            }
+
+            .year-number { 
+                font-size: 80px;
+                letter-spacing: 8px;
+            }
+
+            .year-container {
+                margin: 30px 0;
+            }
+
+            .message-text { 
+                font-size: 18px;
+                line-height: 1.6;
+                margin-bottom: 20px;
+            }
+
+            .tech-stats { 
+                flex-direction: row;
+                gap: 30px;
+                margin-top: 30px;
+            }
+
+            .stat-value {
+                font-size: 36px;
+            }
+
+            .stat-label {
+                font-size: 11px;
+            }
+
+            /* Responsive Logo Adjustments */
+            .infineon-logo-wrapper {
+                width: 160px;
+                height: 60px;
+            }
+            .logo-text {
+                font-size: 28px;
+            }
+            .dot-wrapper {
+                left: 36px;
+                top: 10px;
+            }
+            .logo-dot {
+                width: 6px;
+                height: 6px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="tech-grid"></div>
+    <div class="circuit-overlay"></div>
+    
+    <div class="tech-orb tech-orb1"></div>
+    <div class="tech-orb tech-orb2"></div>
+    <div class="tech-orb tech-orb3"></div>
+    
+    <div class="main-container">
+        <div class="header">
+            <div class="logo-section">
+                <div class="infineon-logo-wrapper">
+                    <svg class="logo-swoosh" viewBox="0 0 250 100" preserveAspectRatio="xMidYMid meet">
+                         <path d="M55,30 Q35,65 80,75 T230,55" fill="none" />
+                    </svg>
+                    
+                    <div class="logo-text">
+                        <span>I</span>
+                        <span>n</span>
+                        <span>f</span>
+                        <span>i</span>
+                        <span>n</span>
+                        <span>e</span>
+                        <span>o</span>
+                        <span>n</span>
+                    </div>
+
+                    <div class="dot-wrapper">
+                        <div class="logo-dot"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="tech-badge">Semiconductor Solutions</div>
+        </div>
+        
+        <div class="content-area">
+            <div class="hex-grid">
+                <div class="hexagon hex1"></div>
+                <div class="hexagon hex2"></div>
+                <div class="hexagon hex3"></div>
+                <div class="hexagon hex4"></div>
+            </div>
+            
+            <div class="circuit-line line1"></div>
+            <div class="circuit-line line2"></div>
+            
+            <div class="data-stream" id="dataStream"></div>
+            
+            <div class="greeting-container">
+                <h1 class="main-greeting">
+                    HAPPY <span class="new-word">NEW</span> YEAR
+                </h1>
+            </div>
+            
+            <div class="year-container">
+                <div class="year-wrapper">
+                    <div class="year-number">2026</div>
+                </div>
+            </div>
+            
+            <div class="message-section">
+                <p class="message-text">
+                    Powering <span class="highlight">tomorrow's innovations</span><br>
+                    with cutting-edge <span class="highlight">semiconductor technology</span>
+                </p>
+                
+                <div class="tech-stats">
+                    <div class="stat-item">
+                        <div class="stat-value">∞</div>
+                        <div class="stat-label">Possibilities</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">1</div>
+                        <div class="stat-label">Vision</div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-value">2026</div>
+                        <div class="stat-label">Future</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Data particle system
+        const dataStream = document.getElementById('dataStream');
+        
+        function createDataParticle() {
+            const particle = document.createElement('div');
+            particle.className = 'data-particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.setProperty('--drift', (Math.random() - 0.5) * 300 + 'px');
+            particle.style.animationDuration = (Math.random() * 3 + 4) + 's';
+            particle.style.animationDelay = Math.random() * 2 + 's';
+            dataStream.appendChild(particle);
+            
+            setTimeout(() => particle.remove(), 8000);
+        }
+        
+        setInterval(createDataParticle, 150);
+        
+        // Initial particles
+        for (let i = 0; i < 40; i++) {
+            setTimeout(createDataParticle, i * 100);
+        }
+
+        // Circuit spark effect
+        function createCircuitSpark(x, y) {
+            const spark = document.createElement('div');
+            spark.style.position = 'absolute';
+            spark.style.width = '8px';
+            spark.style.height = '8px';
+            spark.style.borderRadius = '50%';
+            spark.style.background = '#00ffa3';
+            spark.style.boxShadow = '0 0 20px #00ffa3';
+            spark.style.left = x + 'px';
+            spark.style.top = y + 'px';
+            spark.style.pointerEvents = 'none';
+            spark.style.zIndex = '1000';
+            
+            document.body.appendChild(spark);
+            
+            let scale = 1;
+            let opacity = 1;
+            
+            const animate = () => {
+                scale += 0.05;
+                opacity -= 0.02;
+                
+                spark.style.transform = `scale(${scale})`;
+                spark.style.opacity = opacity;
+                
+                if (opacity > 0) {
+                    requestAnimationFrame(animate);
+                } else {
+                    spark.remove();
+                }
+            };
+            
+            requestAnimationFrame(animate);
+        }
+
+        // Trigger circuit sparks at intervals
+        setInterval(() => {
+            const container = document.querySelector('.main-container');
+            const rect = container.getBoundingClientRect();
+            const x = rect.left + Math.random() * rect.width;
+            const y = rect.top + Math.random() * rect.height;
+            createCircuitSpark(x, y);
+        }, 2000);
+
+        // Initial spark burst
+        setTimeout(() => {
+            const container = document.querySelector('.main-container');
+            const rect = container.getBoundingClientRect();
+            for (let i = 0; i < 8; i++) {
+                setTimeout(() => {
+                    const x = rect.left + Math.random() * rect.width;
+                    const y = rect.top + Math.random() * rect.height;
+                    createCircuitSpark(x, y);
+                }, i * 200);
+            }
+        }, 1000);
+    </script>
+</body>
+</html>
